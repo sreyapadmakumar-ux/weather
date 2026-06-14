@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atmosphere | Premium Weather Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-overlay"></div>
+
+    <div class="dashboard-wrapper">
+        
+        <header class="search-section">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass src-icon"></i>
+                <input type="text" id="city-input" placeholder="Search location..." autocomplete="off">
+                <button id="search-btn">Search</button>
+            </div>
+            <p class="error-toast" id="error-toast">Unable to find location. Try again.</p>
+        </header>
+
+        <div class="initial-view" id="initial-view">
+            <i class="fa-solid fa-cloud-moon-rain welcome-hero-icon"></i>
+            <h2>Atmosphere Dashboard</h2>
+            <p>Enter a city name above to view hyper-realistic weather telemetry.</p>
+        </div>
+
+        <main class="main-weather-display hidden" id="main-weather-display">
+            
+            <section class="hero-weather-pane">
+                <div class="brand-tag">weather.com</div>
+                
+                <div class="hero-metrics-group">
+                    <div class="temp-row">
+                        <h1 id="hero-temp">23°C</h1>
+                        <img src="" id="hero-icon" alt="Condition Icon">
+                    </div>
+                    <h2 id="hero-location">Watermelon Park</h2>
+                    <div class="meta-row">
+                        <span id="live-time">10:43</span>
+                        <span class="divider">|</span>
+                        <span id="weather-desc">Light Rain</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="data-metrics-pane">
+                
+                <div class="glass-card alert-card">
+                    <p id="alert-text">Conditions updated successfully around 00:00</p>
+                </div>
+
+                <div class="glass-card hourly-card">
+                    <div class="hourly-row" id="hourly-container">
+                        </div>
+                </div>
+
+                <div class="glass-card metrics-card">
+                    <h3 class="card-title">Atmospheric Metrics</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-block">
+                            <div class="icon-wrap"><i class="fa-solid fa-droplet"></i></div>
+                            <div class="block-info">
+                                <span class="block-label">Humidity</span>
+                                <span class="block-value" id="metric-humidity">64%</span>
+                            </div>
+                        </div>
+                        <div class="metric-block">
+                            <div class="icon-wrap"><i class="fa-solid fa-wind"></i></div>
+                            <div class="block-info">
+                                <span class="block-label">Wind Speed</span>
+                                <span class="block-value" id="metric-wind">12 km/h</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <div class="loading-spinner hidden" id="loading-spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+/* Premium Theme Variable Directives */
+:root {
+    --glass-bg: rgba(22, 28, 36, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --text-primary: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.55);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #11161b;
+    color: var(--text-primary);
+    padding: 24px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Hyper-Realistic Rain Droplet Background Effect matching image aesthetic */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    background: url('https://images.unsplash.com/photo-1428908728789-d2de25dbd4e2?q=80&w=1600&auto=format&fit=crop') no-repeat center center;
+    background-size: cover;
+    filter: brightness(0.4) contrast(1.1) saturate(0.8) blur(3px);
+}
+
+/* Base structural responsive shell frame wrapper */
+.dashboard-wrapper {
+    width: 100%;
+    max-width: 980px;
+    background: rgba(10, 14, 18, 0.35);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    padding: 32px;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+}
+
+/* Top Level Search Bar CSS Construction */
+.search-section {
+    margin-bottom: 28px;
+    max-width: 450px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 100px;
+    padding: 6px 6px 6px 20px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-box:focus-within {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.src-icon {
+    color: var(--text-muted);
+    margin-right: 12px;
+}
+
+#city-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+#city-input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+#search-btn {
+    background: rgba(255, 255, 255, 0.9);
+    color: #111;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#search-btn:hover {
+    transform: scale(1.02);
+}
+
+.error-toast {
+    color: #ff5252;
+    font-size: 0.85rem;
+    margin-top: 8px;
+    margin-left: 16px;
+    display: none;
+}
+
+/* Structural Split Grid Framework Layout */
+.main-weather-display {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 32px;
+    animation: fadeReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* LEFT SIDE: Hero Layout Content */
+.hero-weather-pane {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 10px;
+}
+
+.brand-tag {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+.hero-metrics-group {
+    margin-top: 100px;
+}
+
+.temp-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+#hero-temp {
+    font-size: 5.5rem;
+    font-weight: 300;
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+#hero-icon {
+    width: 72px;
+    height: 72px;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+}
+
+#hero-location {
+    font-size: 2.2rem;
+    font-weight: 500;
+    margin: 12px 0 6px 0;
+    letter-spacing: -0.5px;
+}
+
+.meta-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.divider {
+    opacity: 0.3;
+}
+
+/* RIGHT SIDE: Component Cards Styling Container */
+.data-metrics-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Sub-card 1 layout elements */
+.alert-card {
+    padding: 14px 20px;
+}
+
+#alert-text {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Sub-card 2 Hourly elements */
+.hourly-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hourly-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+}
+
+.hr-time {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.hr-icon {
+    width: 36px;
+    height: 36px;
+}
+
+.hr-temp {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Sub-card 3 Atmospheric Details */
+.card-title {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.metric-block {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.icon-wrap {
+    background: rgba(255, 255, 255, 0.04);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.block-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.block-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+}
+
+.block-value {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+/* State Machines and structural wrappers UI classes */
+.initial-view {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.welcome-hero-icon {
+    font-size: 4rem;
+    color: rgba(255, 255, 255, 0.15);
+    margin-bottom: 20px;
+}
+
+.initial-view h2 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.initial-view p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.loading-spinner {
+    width: 44px;
+    height: 44px;
+    border: 3px solid rgba(255,255,255,0.06);
+    border-top-color: #fff;
+    border-radius: 50%;
+    margin: 60px auto;
+    animation: rotationLoop 0.7s linear infinite;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Fluid Keyframe Animations styling declarations */
+@keyframes fadeReveal {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rotationLoop {
+    to { transform: rotate(360deg); }
+}
+
+/* Step 4: Fluid Adaptive CSS Grid Breakpoints Media Query */
+@media (max-width: 820px) {
+    .main-weather-display {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .hero-metrics-group {
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    body { padding: 16px; }
+    .dashboard-wrapper { padding: 20px; }
+    #hero-temp { font-size: 4.2rem; }
+    .metrics-grid { grid-template-columns: 1fr; }
+}
